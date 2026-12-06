@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Layer &amp; Crumb Bakehouse | ReadyOpen Sites showcase</title>
+<meta name="theme-color" content="#f6ede2">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
+<style>
+:root{--bg:#f6ede2;--ink:#2b1a12;--mute:#7a6355;--rasp:#c2405a;--line:rgba(43,26,18,.12)}
+*{box-sizing:border-box}
+html.lenis,html.lenis body{height:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.serif{font-family:'DM Serif Display',Georgia,serif;font-weight:400}
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(18px,4vw,48px)}
+.logo{font-family:'DM Serif Display',serif;font-size:21px}
+.logo i{color:var(--rasp)}
+.btn{display:inline-flex;border-radius:999px;padding:12px 20px;font-weight:700;font-size:14px;text-decoration:none;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn.rasp{background:var(--rasp);border-color:var(--rasp);color:#fff}
+/* build: pinned stage */
+#build{position:relative;height:720vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(90% 70% at 60% 55%,#fff8ef 0%,#f6ede2 55%,#efe2d2 100%)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.intro{position:absolute;left:clamp(20px,5vw,64px);top:50%;transform:translateY(-50%);max-width:520px;z-index:2}
+.eyebrow{text-transform:uppercase;letter-spacing:.2em;font-size:11.5px;font-weight:700;color:var(--rasp)}
+h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(46px,7vw,100px);line-height:.95;margin:.2em 0 .3em;letter-spacing:-.01em}
+h1 i{color:var(--rasp)}
+.lede{color:var(--mute);font-size:17px;line-height:1.6;max-width:28em}
+.layers{position:absolute;left:clamp(20px,5vw,64px);top:50%;transform:translateY(-50%);z-index:2;width:min(380px,40vw);opacity:0}
+.layers ol{list-style:none;padding:0;margin:14px 0 0;counter-reset:l}
+.layers li{display:grid;grid-template-columns:28px 1fr;gap:4px 12px;padding:10px 0;border-top:1px solid var(--line);opacity:.32;transition:none}
+.layers li b{font-family:'DM Serif Display',serif;font-weight:400;font-size:21px;line-height:1.15}
+.layers li span{grid-column:2;color:var(--mute);font-size:13.5px;line-height:1.45;max-height:0;overflow:hidden}
+.layers li .sw{width:20px;height:20px;border-radius:50%;margin-top:3px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.mcard{display:none}
+.finale{position:absolute;left:clamp(20px,5vw,64px);top:50%;margin-top:-90px;z-index:2;opacity:0;max-width:360px}
+.finale h2{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(36px,4.6vw,64px);line-height:1;margin:.15em 0 .4em}
+.cue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);z-index:2}
+/* rest of page */
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+section.pad{padding:16vh 0}
+.sec-title{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(38px,5.5vw,72px);line-height:1;margin:.25em 0 .6em}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fffaf4;border-radius:24px;padding:26px;border:1px solid var(--line);box-shadow:0 20px 40px -30px rgba(43,26,18,.4)}
+.card .dot{width:44px;height:44px;border-radius:14px;margin-bottom:18px}
+.card h3{font-family:'DM Serif Display',serif;font-weight:400;font-size:26px;margin:0 0 .3em}
+.card p{color:var(--mute);line-height:1.55;margin:0 0 1em;font-size:15px}
+.card .price{font-weight:700}
+.howto{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:s}
+.howto div{border-top:2px solid var(--ink);padding-top:16px}
+.howto b{font-family:'DM Serif Display',serif;font-weight:400;font-size:24px;display:block;margin-bottom:6px}
+.howto b::before{counter-increment:s;content:"0" counter(s) "  ";color:var(--rasp)}
+.howto p{color:var(--mute);line-height:1.55;margin:0}
+.dark{background:var(--ink);color:var(--bg);border-radius:32px;margin:0 clamp(10px,2vw,24px);padding:14vh 0;text-align:center}
+.dark .sec-title{margin-left:auto;margin-right:auto;max-width:12em}
+.dark p{color:#cdb8a8}
+.hours{display:inline-grid;grid-template-columns:auto auto;gap:8px 26px;text-align:left;margin:14px 0 30px}
+footer{padding:30px clamp(20px,5vw,56px) 44px;color:var(--mute);font-size:12.5px;line-height:1.6;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer a{color:var(--rasp)}
+/* fallback cake */
+.fallback{display:none}
+.no-webgl #gl{display:none}
+.no-webgl .fallback{display:flex;flex-direction:column;position:absolute;right:8vw;top:50%;transform:translateY(-40%);width:min(36vw,360px)}
+.fallback div{height:30px;border-radius:6px;margin-top:3px}
+@media (max-width:760px){
+  #build{height:820vh}
+  .intro{top:92px;transform:none;right:20px}
+  h1{font-size:clamp(44px,13vw,64px)}
+  .lede{font-size:15.5px}
+  .layers{display:none}
+  .mcard{display:block;position:absolute;left:16px;right:16px;bottom:22px;z-index:2;min-height:116px}
+  .mcard .it{position:absolute;inset:0;background:rgba(255,250,244,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:20px;padding:16px 18px;opacity:0}
+  .mcard .it small{font-weight:700;color:var(--rasp);letter-spacing:.14em;font-size:10.5px}
+  .mcard .it b{display:block;font-family:'DM Serif Display',serif;font-weight:400;font-size:24px;margin:2px 0 4px}
+  .mcard .it span{color:var(--mute);font-size:13.5px;line-height:1.45}
+  .finale{left:20px;right:20px;top:auto;bottom:26px;margin:0}
+  .finale h2{font-size:32px}
+  .cards,.howto{grid-template-columns:1fr}
+  .no-webgl .fallback{right:15vw;left:15vw;width:auto;top:auto;bottom:160px;transform:none}
+  .cue{display:none}
+}
+</style>
+<script>window.__glReady=false;setTimeout(function(){if(!window.__glReady)document.documentElement.classList.add('no-webgl')},6000);</script>
+</head>
+<body>
+<header><div class="logo">Layer <i>&amp;</i> Crumb</div><a class="btn primary" href="#order">Order a cake</a></header>
+<main>
+<section id="build">
+  <div class="stage">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="intro" data-intro>
+      <div class="eyebrow">Scratch bakehouse &middot; Northeast Ohio</div>
+      <h1>Built layer<br>by <i>layer.</i></h1>
+      <p class="lede">Every cake starts on an empty stand and goes up one layer at a time, by hand. Scroll down and build one with us.</p>
+    </div>
+    <div class="layers" data-list><div class="eyebrow">What goes in</div><ol></ol></div>
+    <div class="mcard"></div>
+    <div class="finale" data-finale><div class="eyebrow">The Friday Special</div><h2>Seven layers. One slice says it all.</h2><a class="btn rasp" href="#order">Order this cake</a></div>
+    <div class="cue" data-intro>Scroll to stack</div>
+    <div class="fallback" aria-hidden="true"><div style="background:#4a2a1c;height:18px"></div><div style="background:#f5f0ea"></div><div style="background:#f1d29a"></div><div style="background:#c98236;height:10px"></div><div style="background:#5a3220"></div><div style="background:#f6ead6;height:16px"></div><div style="background:#b4243a;height:10px"></div><div style="background:#e8c48a"></div><div style="background:#fff;height:12px;border-radius:50%"></div></div>
+  </div>
+</section>
+
+<section class="pad" id="cakes">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal>Custom orders</div>
+    <h2 class="sec-title" data-reveal>Pick a starting point.<br>We'll make it yours.</h2>
+    <div class="cards">
+      <div class="card" data-card><div class="dot" style="background:#f1d29a"></div><h3>Birthday cakes</h3><p>Six or eight inches, two to four layers, any flavor on our list. Name piped on top for free.</p><span class="price">From $48</span></div>
+      <div class="card" data-card><div class="dot" style="background:#c2405a"></div><h3>Wedding tiers</h3><p>Free tasting box for two. We deliver and set up within 30 miles.</p><span class="price">From $6 per slice</span></div>
+      <div class="card" data-card><div class="dot" style="background:#5a3220"></div><h3>Cupcake boxes</h3><p>A dozen in up to three flavors. Good for offices, showers, and Tuesdays.</p><span class="price">$36 a dozen</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" style="padding-top:4vh">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal>How ordering works</div>
+    <h2 class="sec-title" data-reveal>Three steps. No phone tag.</h2>
+    <div class="howto">
+      <div data-card><b>Pick</b><p>Choose a size, flavor, and fillings online in about two minutes.</p></div>
+      <div data-card><b>Confirm</b><p>We text you a sketch and a final price within one business day.</p></div>
+      <div data-card><b>Pick up</b><p>Grab it Friday or Saturday, boxed and chilled, with candles if you'd like.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="order">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal style="color:#f1a3b3">Order ahead</div>
+    <h2 class="sec-title" data-reveal>Your cake, built to order.</h2>
+    <div class="hours" data-reveal><b>Wed to Fri</b><span>7 AM to 6 PM</span><b>Sat</b><span>8 AM to 3 PM</span><b>Where</b><span>000 Example Street, Anytown, Ohio</span></div>
+    <div data-reveal><a class="btn rasp" href="#order">Start a custom order</a></div>
+  </div>
+</section>
+</main>
+<footer><span>Layer &amp; Crumb is a fictional bakery made for this showcase. Prices and details are examples.</span><span>Built by <a href="../../">ReadyOpen Sites</a>, a Local Reach Workshop service. You see a free preview before you pay.</span></footer>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const CAPTURE = new URLSearchParams(location.search).has('capture');
+const REDUCED = !CAPTURE && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MOBILE = matchMedia('(max-width: 760px), (pointer: coarse)').matches;
+const canvas = document.getElementById('gl');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); if (!renderer.getContext()) throw 0; }
+catch (e) { document.documentElement.classList.add('no-webgl'); throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, CAPTURE ? 3 : (MOBILE ? 1.5 : 1.75)));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.add(new THREE.HemisphereLight(0xfff4e6, 0xd9b99a, 0.8));
+const key = new THREE.DirectionalLight(0xfff1e0, 2.2); key.position.set(-3, 6, 5); scene.add(key);
+
+// ----- textures -----
+function crumb(base, dots, n = 2600, size = 256) {
+  const c = document.createElement('canvas'); c.width = c.height = size; const x = c.getContext('2d');
+  x.fillStyle = base; x.fillRect(0, 0, size, size);
+  for (let i = 0; i < n; i++) { x.fillStyle = dots[i % dots.length]; x.globalAlpha = 0.25 + Math.random() * 0.5; const r = Math.random() * 2.2 + 0.4; x.beginPath(); x.ellipse(Math.random() * size, Math.random() * size, r, r * (0.5 + Math.random() * 0.6), Math.random() * 3, 0, 7); x.fill(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t;
+}
+const T = {
+  vanilla: crumb('#ecc98f', ['#d9ad6a', '#f6dfb3', '#c99453']),
+  choc: crumb('#5b3321', ['#3c1f12', '#7a4a32', '#2a140a']),
+  jam: crumb('#b4243a', ['#8e1328', '#d9475c'], 500),
+  cream: crumb('#f7ecda', ['#efe0c6', '#fff8ec'], 400),
+  caramel: crumb('#c98236', ['#a8661f', '#e3a356'], 500),
+};
+const LAYERS = [
+  { name: 'Brown-butter sponge', desc: 'Butter browned until it smells like toffee, folded into a vanilla bean batter.', h: 0.34, tex: T.vanilla, sw: '#e8c48a', rough: .85 },
+  { name: 'Strawberry jam', desc: 'Cooked down from Ohio berries every June. No boxed filling here.', h: 0.07, tex: T.jam, sw: '#b4243a', rough: .25, inset: .05 },
+  { name: 'Vanilla buttercream', desc: 'Swiss meringue style, whipped for twelve minutes. Light, not sugary.', h: 0.13, tex: T.cream, sw: '#f6ead6', rough: .55 },
+  { name: 'Dark chocolate sponge', desc: 'Dutch cocoa and a shot of our neighbor\u2019s espresso.', h: 0.34, tex: T.choc, sw: '#5a3220', rough: .85 },
+  { name: 'Salted caramel', desc: 'Cooked to amber, finished with flaky salt.', h: 0.07, tex: T.caramel, sw: '#c98236', rough: .25, inset: .05 },
+  { name: 'Vanilla sponge', desc: 'The top layer, baked flat so the finish sits perfectly level.', h: 0.32, tex: T.vanilla, sw: '#f1d29a', rough: .85 },
+  { name: 'Smooth buttercream finish', desc: 'One crumb coat, one chill, one final coat. Sharp edges by hand.', h: 0, sw: '#f5f0ea', coat: true },
+  { name: 'Ganache drip & berries', desc: 'Dark chocolate drip, fresh strawberries, a little gold.', h: 0, sw: '#4a2a1c', top: true },
+];
+
+// ----- builders -----
+const R = 1.25, WEDGE = 0.72; // radians of the slice
+const cake = new THREE.Group(); scene.add(cake);
+const mainG = new THREE.Group(), sliceG = new THREE.Group(); cake.add(mainG, sliceG);
+function piece(r, h, t0, tl, matSide, matCut, matTop) {
+  const g = new THREE.Group();
+  const cyl = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 96, 1, false, t0, tl), [matSide, matTop, matTop]); g.add(cyl);
+  for (const th of [t0, t0 + tl]) {
+    const pl = new THREE.Mesh(new THREE.PlaneGeometry(r, h), matCut);
+    pl.position.set(Math.sin(th) * r / 2, 0, Math.cos(th) * r / 2); pl.rotation.y = th - Math.PI / 2; g.add(pl);
+  }
+  return g;
+}
+const layerObjs = [];
+let yAcc = 0.16;
+LAYERS.forEach((L, i) => {
+  if (L.coat || L.top) return;
+  const r = R - (L.inset || 0);
+  const mat = new THREE.MeshStandardMaterial({ map: L.tex, roughness: L.rough, side: THREE.DoubleSide, transparent: true });
+  const cutTex = L.tex.clone(); cutTex.repeat.set(1, L.h / R); cutTex.needsUpdate = true;
+  const cut = new THREE.MeshStandardMaterial({ map: cutTex, roughness: L.rough, side: THREE.DoubleSide, transparent: true });
+  const m = piece(r, L.h, WEDGE / 2, Math.PI * 2 - WEDGE, mat, cut, mat);
+  const s = piece(r, L.h, -WEDGE / 2, WEDGE, mat, cut, mat);
+  const y = yAcc + L.h / 2; yAcc += L.h;
+  m.userData = s.userData = { y }; m.position.y = s.position.y = y;
+  mainG.add(m); sliceG.add(s); layerObjs.push({ m, s, mats: [mat, cut], y });
+});
+const cakeTop = yAcc;
+// frosting coat (open cylinder + top) poured from the top down
+const frost = new THREE.MeshPhysicalMaterial({ color: 0xfbf6ef, roughness: 0.45, clearcoat: 0.3, side: THREE.DoubleSide });
+function coatPiece(t0, tl) {
+  const g = new THREE.Group(); const H = cakeTop - 0.16 + 0.04;
+  const wall = new THREE.Mesh(new THREE.CylinderGeometry(R + 0.035, R + 0.035, H, 96, 1, true, t0, tl), frost); wall.position.y = -H / 2; g.add(wall);
+  const cap = new THREE.Mesh(new THREE.CylinderGeometry(R + 0.035, R + 0.035, 0.04, 96, 1, false, t0, tl), frost); cap.position.y = 0.02; g.add(cap);
+  for (const th of [t0, t0 + tl]) { // thin frosting edge on the cut face
+    const e = new THREE.Mesh(new THREE.PlaneGeometry(0.035, H), frost); e.position.set(Math.sin(th) * (R + .017), -H / 2, Math.cos(th) * (R + .017)); e.rotation.y = th - Math.PI / 2; g.add(e);
+    const tp = new THREE.Mesh(new THREE.PlaneGeometry(R + .035, 0.04), frost); tp.position.set(Math.sin(th) * (R + .035) / 2, 0.02, Math.cos(th) * (R + .035) / 2); tp.rotation.y = th - Math.PI / 2; g.add(tp);
+  }
+  g.position.y = cakeTop; return g;
+}
+const coatM = coatPiece(WEDGE / 2, Math.PI * 2 - WEDGE), coatS = coatPiece(-WEDGE / 2, WEDGE);
+mainG.add(coatM); sliceG.add(coatS);
+// ganache top + drips
+const ganache = new THREE.MeshPhysicalMaterial({ color: 0x3a2014, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.08 });
+function topPiece(t0, tl, withDrips) {
+  const g = new THREE.Group();
+  const cap = new THREE.Mesh(new THREE.CylinderGeometry(R + 0.05, R + 0.05, 0.05, 96, 1, false, t0, tl), ganache); g.add(cap);
+  const drips = [];
+  const n = Math.round(tl / (Math.PI * 2) * 30);
+  for (let i = 0; i < n; i++) {
+    const th = t0 + (i + 0.5) / n * tl; const len = 0.12 + Math.random() * 0.42;
+    const d = new THREE.Mesh(new THREE.CapsuleGeometry(0.045, len, 4, 10), ganache);
+    const pivot = new THREE.Group(); pivot.position.set(Math.sin(th) * (R + 0.05), 0, Math.cos(th) * (R + 0.05));
+    d.position.y = -len / 2; pivot.add(d); g.add(pivot); drips.push(pivot);
+  }
+  g.position.y = cakeTop + 0.065; return { g, drips };
+}
+const topM = topPiece(WEDGE / 2, Math.PI * 2 - WEDGE), topS = topPiece(-WEDGE / 2, WEDGE);
+mainG.add(topM.g); sliceG.add(topS.g);
+// berries
+const berryMat = new THREE.MeshPhysicalMaterial({ color: 0xc81e32, roughness: 0.3, clearcoat: 0.8 });
+const leafMat = new THREE.MeshStandardMaterial({ color: 0x3f7a2c, roughness: 0.6 });
+const berries = [];
+const bgeo = new THREE.SphereGeometry(0.15, 24, 16); bgeo.scale(1, 1.25, 1);
+{ const pa = bgeo.attributes.position; for (let i = 0; i < pa.count; i++) { const y = pa.getY(i); const k = y < 0 ? 1 - (-y / 0.19) * 0.45 : 1; pa.setX(i, pa.getX(i) * k); pa.setZ(i, pa.getZ(i) * k); } bgeo.computeVertexNormals(); }
+const goldMat = new THREE.MeshStandardMaterial({ color: 0xd4a843, metalness: 1, roughness: 0.25 });
+const berrySpots = [];
+for (let i = 0; i < 9; i++) { const th = WEDGE / 2 + 0.25 + i / 9 * (Math.PI * 2 - WEDGE - 0.4); berrySpots.push([Math.sin(th) * 0.92, Math.cos(th) * 0.92, th]); }
+berrySpots.push([0.15, 0.1, 0], [-0.2, -0.15, 2]);
+berrySpots.forEach(([x, z, th], i) => {
+  const b = new THREE.Group(); const body = new THREE.Mesh(bgeo, berryMat); b.add(body);
+  const leaf = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.07, 6), leafMat); leaf.position.y = 0.2; leaf.rotation.x = Math.PI; b.add(leaf);
+  b.rotation.set(0.5 * Math.sin(i * 3), th, 0.4 * Math.cos(i * 5));
+  b.userData = { x, z, y: cakeTop + 0.27 }; b.position.set(x, b.userData.y, z); mainG.add(b); berries.push(b);
+});
+const flakes = new THREE.Group(); mainG.add(flakes);
+for (let i = 0; i < 26; i++) { const f = new THREE.Mesh(new THREE.PlaneGeometry(0.05 + Math.random() * .05, 0.04 + Math.random() * .04), goldMat); const a = WEDGE / 2 + Math.random() * (Math.PI * 2 - WEDGE), r = Math.random() * 1.1;
+  f.position.set(Math.sin(a) * r, cakeTop + 0.1, Math.cos(a) * r); f.rotation.set(-Math.PI / 2 + (Math.random() - .5) * .6, 0, Math.random() * 3); flakes.add(f); }
+// stand
+const porcelain = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.25, clearcoat: 1 });
+const V = (x, y) => new THREE.Vector2(x, y);
+const stand = new THREE.Mesh(new THREE.LatheGeometry([V(0, -1.1), V(0.75, -1.1), V(0.8, -1.05), V(0.32, -0.9), V(0.18, -0.4), V(0.2, 0.02), V(1.7, 0.04), V(1.82, 0.12), V(1.78, 0.16), V(0, 0.16)], 96), porcelain);
+scene.add(stand);
+const shadowC = document.createElement('canvas'); shadowC.width = shadowC.height = 128; { const x = shadowC.getContext('2d'); const g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(60,30,10,.35)'); g.addColorStop(1, 'rgba(60,30,10,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); }
+const shadow = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 4.2), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(shadowC), transparent: true, depthWrite: false }));
+shadow.rotation.x = -Math.PI / 2; shadow.position.y = -1.1; scene.add(shadow);
+
+// ----- UI lists -----
+const ol = document.querySelector('.layers ol'), mcard = document.querySelector('.mcard');
+LAYERS.forEach((L, i) => {
+  ol.insertAdjacentHTML('beforeend', `<li><i class="sw" style="background:${L.sw}"></i><b>${L.name}</b><span>${L.desc}</span></li>`);
+  mcard.insertAdjacentHTML('beforeend', `<div class="it"><small>LAYER ${i + 1} OF ${LAYERS.length}</small><b>${L.name}</b><span>${L.desc}</span></div>`);
+});
+const lis = [...ol.children], its = [...mcard.children];
+
+// ----- timeline (scroll progress p in [0,1] of the pinned section) -----
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const seg = (p, a, b) => clamp((p - a) / (b - a));
+const easeOutBack = (t) => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+const ease = (t) => t * t * (3 - 2 * t);
+const NL = LAYERS.length; const B0 = 0.08, B1 = 0.74; // build window
+const slot = (i) => [B0 + (B1 - B0) * i / NL, B0 + (B1 - B0) * (i + 0.8) / NL];
+const intro = document.querySelectorAll('[data-intro]'), list = document.querySelector('[data-list]'), finale = document.querySelector('[data-finale]');
+let pS = 0, time = 0, view = { w: 1, h: 1, portrait: false };
+function apply(p) {
+  // layers drop in
+  layerObjs.forEach((o, i) => {
+    const t = seg(p, ...slot(i)); const e = t <= 0 ? 0 : easeOutBack(t);
+    const y = o.y + (1 - e) * 3.2; o.m.position.y = o.s.position.y = y;
+    const vis = t > 0; o.m.visible = o.s.visible = vis;
+    const op = clamp(t * 4); o.mats.forEach((m) => { m.opacity = op; m.transparent = op < 1; m.depthWrite = op > 0.5; });
+    const sq = t > 0.55 && t < 1 ? 1 - Math.sin((t - 0.55) / 0.45 * Math.PI) * 0.06 : 1; // tiny squash on landing
+    o.m.scale.set(1 / Math.sqrt(sq), sq, 1 / Math.sqrt(sq)); o.s.scale.copy(o.m.scale);
+  });
+  // coat pours down
+  const tc = ease(seg(p, ...slot(6)));
+  coatM.visible = coatS.visible = tc > 0.001; coatM.scale.y = coatS.scale.y = Math.max(0.001, tc);
+  // ganache + drips + berries
+  const tg = seg(p, ...slot(7));
+  topM.g.visible = topS.g.visible = tg > 0.001;
+  const capS = easeOut(clamp(tg * 2.5)); topM.g.children[0].scale.set(capS, 1, capS); topS.g.children[0].scale.set(capS, 1, capS);
+  [...topM.drips, ...topS.drips].forEach((d, i) => { const k = easeOut(clamp((tg - 0.25 - (i % 7) * 0.03) * 3)); d.scale.set(1, Math.max(0.001, k), 1); d.visible = k > 0.01; });
+  berries.forEach((b, i) => { const k = seg(tg, 0.45 + i * 0.03, 0.75 + i * 0.03); b.visible = k > 0; b.position.y = b.userData.y + (1 - easeOutBack(k)) * 2.5; });
+  flakes.visible = tg > 0.9;
+  // finale: turn the cut toward camera and pull the slice out
+  const tr = ease(seg(p, 0.76, 0.86)), ts = ease(seg(p, 0.84, 0.96));
+  const PHI = 1.46; cake.rotation.y = Math.PI * (1 - tr) + PHI * tr + (REDUCED ? 0 : 0.3 * Math.sin(time * 0.3) * (1 - tr));
+  sliceG.position.set(0, ts * 0.12, ts * (view.portrait ? 0.95 : 1.1));
+  sliceG.rotation.y = -ts * 0.35;
+  // camera
+  const camT = ease(seg(p, 0.0, 0.2));
+  const dist = (view.portrait ? Math.max(9.5, 6.4 / view.aspect) * (1 + 0.2 * ts) : 9.2 * (1 - 0.12 * ts));
+  const el = 0.32 + camT * 0.1 - ts * 0.08, az = -0.25 + p * 0.5;
+  camera.position.set(Math.sin(az) * Math.cos(el) * dist, Math.sin(el) * dist + 0.2, Math.cos(az) * Math.cos(el) * dist);
+  const lx = view.portrait ? 0.4 * ts : -1.35 + 0.25 * tr, ly = view.portrait ? -0.95 + 0.6 * tr : 0.25;
+  // keep the cake off the text: shift the look target so the cake sits right (desktop) or low (mobile)
+  camera.lookAt(new THREE.Vector3(lx * Math.cos(az), ly + 0.35, -lx * Math.sin(az)));
+  // UI
+  const io = 1 - seg(p, 0.03, 0.09); intro.forEach((e) => { e.style.opacity = io.toFixed(3); e.style.transform = e.classList.contains('cue') ? `translateX(-50%)` : (view.portrait ? `translateY(${(-(1 - io) * 30).toFixed(1)}px)` : `translateY(calc(-50% - ${((1 - io) * 30).toFixed(1)}px))`); });
+  const lo = seg(p, 0.09, 0.13) * (1 - seg(p, 0.76, 0.8)); list.style.opacity = lo.toFixed(3);
+  LAYERS.forEach((L, i) => {
+    const [a, b] = slot(i); const act = p >= a - 0.005 && (i === NL - 1 ? p < 0.8 : p < slot(i + 1)[0] - 0.005);
+    const done = p >= a;
+    lis[i].style.opacity = act ? 1 : done ? 0.62 : 0.28;
+    lis[i].children[2].style.maxHeight = act ? '60px' : '0px';
+    const mo = clamp(1 - Math.abs((p - (a + b) / 2) / ((B1 - B0) / NL * 0.62)) ** 3) * (1 - seg(p, 0.76, 0.79));
+    its[i].style.opacity = mo.toFixed(3); its[i].style.transform = `translateY(${((1 - mo) * 14).toFixed(1)}px)`;
+  });
+  finale.style.opacity = seg(p, 0.9, 0.97).toFixed(3); finale.style.transform = `translateY(${((1 - seg(p, 0.9, 0.97)) * 30).toFixed(1)}px)`;
+}
+function resize() {
+  const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  view = { w, h, aspect: w / h, portrait: w / h < 0.9 };
+}
+const build = document.getElementById('build');
+function progress(y) { let t = 0, el = build; while (el) { t += el.offsetTop; el = el.offsetParent; } return clamp((y - t) / (build.offsetHeight - innerHeight)); }
+let inView = true;
+new IntersectionObserver((e) => { inView = e[0].isIntersecting; }).observe(build);
+function update(dt, y, snap) {
+  time += dt; const p = REDUCED ? 1 : progress(y);
+  pS = snap ? p : pS + (p - pS) * Math.min(1, dt * 7);
+  apply(pS); renderer.render(scene, camera);
+}
+let last = performance.now();
+function loop(now) { const dt = Math.min(0.05, (now - last) / 1000); last = now; if (inView || CAPTURE) update(dt, scrollY, false); requestAnimationFrame(loop); }
+
+await document.fonts.ready.catch(() => {});
+resize(); addEventListener('resize', resize);
+window.__glReady = true; document.documentElement.classList.remove('no-webgl');
+if (REDUCED) { document.querySelector('.layers').style.opacity = 1; }
+
+const gsap = window.gsap, ST = window.ScrollTrigger; let lenis = null;
+if (gsap && ST) {
+  gsap.registerPlugin(ST);
+  if (!REDUCED && !CAPTURE && window.Lenis) { lenis = new Lenis({ lerp: 0.09 }); lenis.on('scroll', ST.update); gsap.ticker.add((t) => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
+  if (!REDUCED) {
+    gsap.utils.toArray('[data-reveal]').forEach((el) => gsap.from(el, { y: 46, opacity: 0, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 92%', end: 'top 65%', scrub: true } }));
+    gsap.utils.toArray('[data-card]').forEach((el, i) => gsap.from(el, { y: 80, opacity: 0, rotate: (i % 3 - 1) * 3, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 98%', end: 'top 68%', scrub: true } }));
+  }
+  document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => { const t = document.querySelector(a.getAttribute('href')); if (!t) return; e.preventDefault(); lenis ? lenis.scrollTo(t) : t.scrollIntoView(); }));
+}
+if (CAPTURE) {
+  if (gsap) gsap.ticker.sleep(); let gt = gsap ? gsap.ticker.time : 0;
+  window.__cap = (dt, y) => { window.scrollTo(0, y); gt += dt; if (gsap) { ST && ST.update(); gsap.updateRoot(gt); } update(dt, y, false); };
+  window.__capReady = true;
+} else requestAnimationFrame(loop);
+</script>
+</body>
+</html>
